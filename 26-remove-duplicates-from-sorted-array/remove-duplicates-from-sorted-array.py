@@ -1,17 +1,21 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
 
-        hash_map={}
+        i=0
+        j=0
+
         n=len(nums)
 
-        for i in range(0,n):
-            hash_map[nums[i]]=0
+        while j<n:
+            if nums[i]==nums[j]:
+                j=j+1
 
-        j=0
-        for k in hash_map:
-            nums[j]=k
-            j=j+1
-        return j
-        
+            else:
+                i=i+1
+                nums[i]=nums[j]
+                j=j+1
+
+        return i+1           
+
                 
         
