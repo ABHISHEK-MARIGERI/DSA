@@ -1,19 +1,27 @@
 class Solution:
-    def longestConsecutive(self, nums: List[int]) -> int:
+    def longestConsecutive(self, nums: list[int]) -> int:
+        n=len(nums)
 
-      my_set=set()
-      for num in nums:
-        my_set.add(num)
+        if len(nums)==0:
+            return 0
+        if len(nums)==1:
+            return 1    
 
-      max_count=0
-      for num in my_set:
-        if num-1 not in my_set:
-            x=num
-            count=1
-            while x+1 in my_set:
-                count+=1
-                x+=1
-            max_count=max(count,max_count)
-      return max_count      
-    
 
+        my_set=set() 
+        for i in range(0,len(nums)):
+            my_set.add(nums[i])
+        longest=0
+        
+        for num in my_set:
+            if num-1 not in my_set:
+                count=0
+                x=num
+                while x+1 in my_set:
+                    count=count+1
+                    x=x+1
+                longest=max(count,longest)
+        return longest+1        
+
+
+        
